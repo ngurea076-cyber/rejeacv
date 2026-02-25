@@ -4,11 +4,13 @@ import Footer from "@/components/Footer";
 import { templates } from "@/components/TemplatesPreview";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
+import CreateWithAIDialog from "@/components/CreateWithAIDialog";
 
 const categories = ["All", "ATS", "Simple", "Modern", "Creative"];
 
 const Templates = () => {
   const [active, setActive] = useState("All");
+  const [aiDialogOpen, setAiDialogOpen] = useState(false);
 
   const filtered = active === "All" ? templates : templates.filter((t) => t.category === active);
 
@@ -37,7 +39,7 @@ const Templates = () => {
               </button>
             ))}
           </div>
-          <Button>
+          <Button onClick={() => setAiDialogOpen(true)}>
             <Sparkles className="mr-2 h-4 w-4" /> Create with AI
           </Button>
         </div>
@@ -66,12 +68,14 @@ const Templates = () => {
           <p className="mt-2 text-muted-foreground">
             Use AI Create Mode — enter your role and skills and we'll suggest the best template for your industry.
           </p>
-          <Button className="mt-6" size="lg">
+          <Button className="mt-6" size="lg" onClick={() => setAiDialogOpen(true)}>
             <Sparkles className="mr-2 h-4 w-4" /> Let AI Choose
           </Button>
         </div>
       </div>
       <Footer />
+
+      <CreateWithAIDialog open={aiDialogOpen} onOpenChange={setAiDialogOpen} />
     </div>
   );
 };
