@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Templates from "./pages/Templates";
 import Dashboard from "./pages/Dashboard";
+import Builder from "./pages/Builder";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/templates" element={<Templates />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/builder" element={<Builder />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
