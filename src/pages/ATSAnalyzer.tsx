@@ -5,8 +5,21 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { Label } from "@/components/ui/label";
 import {
-  Upload, FileText, Search, CheckCircle2, AlertTriangle, XCircle,
-  Sparkles, ArrowLeft, Loader2, Target, TrendingUp, Award, Lightbulb
+  Upload,
+  FileText,
+  Search,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Sparkles,
+  ArrowLeft,
+  Loader2,
+  Target,
+  TrendingUp,
+  Award,
+  Lightbulb,
+  Check,
+  AlertCircle,
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -14,7 +27,12 @@ import { supabase } from "@/integrations/supabase/client";
 interface AnalysisResult {
   overallScore: number;
   sections: {
-    keywordMatch: { score: number; feedback: string; matchedKeywords: string[]; missingKeywords: string[] };
+    keywordMatch: {
+      score: number;
+      feedback: string;
+      matchedKeywords: string[];
+      missingKeywords: string[];
+    };
     formatting: { score: number; feedback: string; issues: string[] };
     experience: { score: number; feedback: string; suggestions: string[] };
     skills: { score: number; feedback: string; suggestions: string[] };
@@ -59,9 +77,17 @@ const ATSAnalyzer = () => {
       setCvText(text);
       toast({ title: "CV loaded successfully!" });
     } else if (file.type === "application/pdf") {
-      toast({ title: "PDF detected", description: "Please paste your CV text content for now. PDF parsing coming soon!" });
+      toast({
+        title: "PDF detected",
+        description:
+          "Please paste your CV text content for now. PDF parsing coming soon!",
+      });
     } else {
-      toast({ title: "Unsupported format", description: "Please use .txt or paste your CV text.", variant: "destructive" });
+      toast({
+        title: "Unsupported format",
+        description: "Please use .txt or paste your CV text.",
+        variant: "destructive",
+      });
     }
   };
 
@@ -71,7 +97,10 @@ const ATSAnalyzer = () => {
       return;
     }
     if (!jobDescription.trim()) {
-      toast({ title: "Please paste the job description", variant: "destructive" });
+      toast({
+        title: "Please paste the job description",
+        variant: "destructive",
+      });
       return;
     }
 
@@ -88,21 +117,41 @@ const ATSAnalyzer = () => {
 
       setResult(data);
       toast({ title: "Analysis complete!" });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Analysis error:", err);
-      toast({ title: "Analysis failed", description: err.message || "Please try again.", variant: "destructive" });
+      const message = err instanceof Error ? err.message : "Please try again.";
+      toast({
+        title: "Analysis failed",
+        description: message,
+        variant: "destructive",
+      });
     } finally {
       setIsAnalyzing(false);
     }
   };
 
-  const sectionLabels: Record<string, { label: string; icon: React.ReactNode }> = {
-    keywordMatch: { label: "Keyword Match", icon: <Target className="h-4 w-4" /> },
-    formatting: { label: "Formatting & Structure", icon: <FileText className="h-4 w-4" /> },
-    experience: { label: "Experience Relevance", icon: <TrendingUp className="h-4 w-4" /> },
+  const sectionLabels: Record<
+    string,
+    { label: string; icon: React.ReactNode }
+  > = {
+    keywordMatch: {
+      label: "Keyword Match",
+      icon: <Target className="h-4 w-4" />,
+    },
+    formatting: {
+      label: "Formatting & Structure",
+      icon: <FileText className="h-4 w-4" />,
+    },
+    experience: {
+      label: "Experience Relevance",
+      icon: <TrendingUp className="h-4 w-4" />,
+    },
     skills: { label: "Skills Alignment", icon: <Award className="h-4 w-4" /> },
     education: { label: "Education", icon: <Award className="h-4 w-4" /> },
-    summary: { label: "Professional Summary", icon: <Lightbulb className="h-4 w-4" /> },
+    summary: {
+      label: "Professional Summary",
+      icon: <Lightbulb className="h-4 w-4" />,
+    },
   };
 
   return (
@@ -124,9 +173,12 @@ const ATSAnalyzer = () => {
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
             <Search className="h-7 w-7 text-primary" />
           </div>
-          <h1 className="text-3xl font-serif font-bold text-foreground">ATS Score Analyzer</h1>
+          <h1 className="text-3xl font-serif font-bold text-foreground">
+            ATS Score Analyzer
+          </h1>
           <p className="mt-2 text-muted-foreground max-w-lg mx-auto">
-            Upload your CV and paste the job description. Our AI will analyze how well your CV matches and give you actionable recommendations.
+            Upload your CV and paste the job description. Our AI will analyze
+            how well your CV matches and give you actionable recommendations.
           </p>
         </div>
 
@@ -135,10 +187,17 @@ const ATSAnalyzer = () => {
             {/* CV Input */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <Label className="text-sm font-bold uppercase tracking-wider text-foreground">Your CV / Resume</Label>
+                <Label className="text-sm font-bold uppercase tracking-wider text-foreground">
+                  Your CV / Resume
+                </Label>
                 <label className="flex cursor-pointer items-center gap-1 text-sm font-medium text-primary hover:underline">
                   <Upload className="h-4 w-4" /> Upload .txt
-                  <input type="file" accept=".txt" className="hidden" onChange={handleFileUpload} />
+                  <input
+                    type="file"
+                    accept=".txt"
+                    className="hidden"
+                    onChange={handleFileUpload}
+                  />
                 </label>
               </div>
               <Textarea
@@ -148,12 +207,16 @@ const ATSAnalyzer = () => {
                 onChange={(e) => setCvText(e.target.value)}
                 className="resize-none"
               />
-              <p className="text-xs text-muted-foreground">{cvText.length} characters</p>
+              <p className="text-xs text-muted-foreground">
+                {cvText.length} characters
+              </p>
             </div>
 
             {/* Job Description Input */}
             <div className="space-y-4">
-              <Label className="text-sm font-bold uppercase tracking-wider text-foreground">Job Description</Label>
+              <Label className="text-sm font-bold uppercase tracking-wider text-foreground">
+                Job Description
+              </Label>
               <Textarea
                 placeholder="Paste the full job description here — include requirements, responsibilities, qualifications..."
                 rows={16}
@@ -161,7 +224,9 @@ const ATSAnalyzer = () => {
                 onChange={(e) => setJobDescription(e.target.value)}
                 className="resize-none"
               />
-              <p className="text-xs text-muted-foreground">{jobDescription.length} characters</p>
+              <p className="text-xs text-muted-foreground">
+                {jobDescription.length} characters
+              </p>
             </div>
 
             {/* Analyze Button */}
@@ -170,7 +235,9 @@ const ATSAnalyzer = () => {
                 size="lg"
                 className="gap-2 px-10"
                 onClick={handleAnalyze}
-                disabled={isAnalyzing || !cvText.trim() || !jobDescription.trim()}
+                disabled={
+                  isAnalyzing || !cvText.trim() || !jobDescription.trim()
+                }
               >
                 {isAnalyzing ? (
                   <>
@@ -188,8 +255,12 @@ const ATSAnalyzer = () => {
           <div className="space-y-8">
             {/* Overall Score */}
             <div className="text-center rounded-2xl border p-8">
-              <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-2">Overall ATS Score</p>
-              <p className={`text-6xl font-bold font-serif ${getScoreColor(result.overallScore)}`}>
+              <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground mb-2">
+                Overall ATS Score
+              </p>
+              <p
+                className={`text-6xl font-bold font-serif ${getScoreColor(result.overallScore)}`}
+              >
                 {result.overallScore}%
               </p>
               <div className="mt-4 mx-auto max-w-md">
@@ -199,15 +270,16 @@ const ATSAnalyzer = () => {
                 {result.overallScore >= 80
                   ? "Great match! Your CV is well-optimized for this role."
                   : result.overallScore >= 60
-                  ? "Good start, but there's room for improvement."
-                  : "Needs work — follow the recommendations below to boost your score."}
+                    ? "Good start, but there's room for improvement."
+                    : "Needs work — follow the recommendations below to boost your score."}
               </p>
             </div>
 
             {/* Top Recommendations */}
             <div className="rounded-2xl border bg-primary/5 p-6">
               <h3 className="flex items-center gap-2 font-serif text-lg font-bold text-foreground mb-4">
-                <Lightbulb className="h-5 w-5 text-primary" /> Top Recommendations
+                <Lightbulb className="h-5 w-5 text-primary" /> Top
+                Recommendations
               </h3>
               <ul className="space-y-3">
                 {result.topRecommendations.map((rec, i) => (
@@ -229,20 +301,29 @@ const ATSAnalyzer = () => {
                 </h4>
                 <ul className="space-y-2">
                   {result.strengths.map((s, i) => (
-                    <li key={i} className="text-sm text-muted-foreground flex gap-2">
-                      <span className="text-primary">✓</span> {s}
+                    <li
+                      key={i}
+                      className="text-sm text-muted-foreground flex gap-2"
+                    >
+                      <Check className="h-4 w-4 text-primary flex-shrink-0" />{" "}
+                      <span>{s}</span>
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="rounded-xl border p-5">
                 <h4 className="flex items-center gap-2 font-semibold text-foreground mb-3">
-                  <AlertTriangle className="h-4 w-4 text-yellow-600" /> Areas to Improve
+                  <AlertTriangle className="h-4 w-4 text-yellow-600" /> Areas to
+                  Improve
                 </h4>
                 <ul className="space-y-2">
                   {result.improvementAreas.map((a, i) => (
-                    <li key={i} className="text-sm text-muted-foreground flex gap-2">
-                      <span className="text-yellow-600">!</span> {a}
+                    <li
+                      key={i}
+                      className="text-sm text-muted-foreground flex gap-2"
+                    >
+                      <AlertCircle className="h-4 w-4 text-yellow-600 flex-shrink-0" />{" "}
+                      <span>{a}</span>
                     </li>
                   ))}
                 </ul>
@@ -251,60 +332,98 @@ const ATSAnalyzer = () => {
 
             {/* Section Scores */}
             <div className="space-y-4">
-              <h3 className="font-serif text-lg font-bold text-foreground">Detailed Breakdown</h3>
+              <h3 className="font-serif text-lg font-bold text-foreground">
+                Detailed Breakdown
+              </h3>
               <div className="grid gap-4 sm:grid-cols-2">
                 {Object.entries(result.sections).map(([key, section]) => (
-                  <div key={key} className={`rounded-xl border p-5 ${getScoreBg(section.score)}`}>
+                  <div
+                    key={key}
+                    className={`rounded-xl border p-5 ${getScoreBg(section.score)}`}
+                  >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         {sectionLabels[key]?.icon}
-                        <h4 className="font-semibold text-foreground text-sm">{sectionLabels[key]?.label}</h4>
+                        <h4 className="font-semibold text-foreground text-sm">
+                          {sectionLabels[key]?.label}
+                        </h4>
                       </div>
                       <div className="flex items-center gap-1">
                         {getScoreIcon(section.score)}
-                        <span className={`font-bold text-sm ${getScoreColor(section.score)}`}>{section.score}%</span>
+                        <span
+                          className={`font-bold text-sm ${getScoreColor(section.score)}`}
+                        >
+                          {section.score}%
+                        </span>
                       </div>
                     </div>
-                    <p className="text-sm text-muted-foreground">{section.feedback}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {section.feedback}
+                    </p>
 
                     {/* Keywords */}
-                    {"matchedKeywords" in section && section.matchedKeywords?.length > 0 && (
-                      <div className="mt-3">
-                        <p className="text-xs font-semibold text-foreground mb-1">Matched:</p>
-                        <div className="flex flex-wrap gap-1">
-                          {section.matchedKeywords.map((kw, i) => (
-                            <span key={i} className="rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary font-medium">{kw}</span>
-                          ))}
+                    {"matchedKeywords" in section &&
+                      section.matchedKeywords?.length > 0 && (
+                        <div className="mt-3">
+                          <p className="text-xs font-semibold text-foreground mb-1">
+                            Matched:
+                          </p>
+                          <div className="flex flex-wrap gap-1">
+                            {section.matchedKeywords.map((kw, i) => (
+                              <span
+                                key={i}
+                                className="rounded-full bg-primary/20 px-2 py-0.5 text-xs text-primary font-medium"
+                              >
+                                {kw}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
-                    {"missingKeywords" in section && section.missingKeywords?.length > 0 && (
-                      <div className="mt-2">
-                        <p className="text-xs font-semibold text-foreground mb-1">Missing:</p>
-                        <div className="flex flex-wrap gap-1">
-                          {section.missingKeywords.map((kw, i) => (
-                            <span key={i} className="rounded-full bg-destructive/20 px-2 py-0.5 text-xs text-destructive font-medium">{kw}</span>
-                          ))}
+                      )}
+                    {"missingKeywords" in section &&
+                      section.missingKeywords?.length > 0 && (
+                        <div className="mt-2">
+                          <p className="text-xs font-semibold text-foreground mb-1">
+                            Missing:
+                          </p>
+                          <div className="flex flex-wrap gap-1">
+                            {section.missingKeywords.map((kw, i) => (
+                              <span
+                                key={i}
+                                className="rounded-full bg-destructive/20 px-2 py-0.5 text-xs text-destructive font-medium"
+                              >
+                                {kw}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
                     {/* Suggestions */}
-                    {"suggestions" in section && section.suggestions?.length > 0 && (
-                      <ul className="mt-3 space-y-1">
-                        {section.suggestions.map((s, i) => (
-                          <li key={i} className="text-xs text-muted-foreground">• {s}</li>
-                        ))}
-                      </ul>
-                    )}
+                    {"suggestions" in section &&
+                      section.suggestions?.length > 0 && (
+                        <ul className="mt-3 space-y-1">
+                          {section.suggestions.map((s, i) => (
+                            <li
+                              key={i}
+                              className="text-xs text-muted-foreground"
+                            >
+                              • {s}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
 
                     {/* Suggested Summary */}
-                    {"suggestedSummary" in section && section.suggestedSummary && (
-                      <div className="mt-3 rounded-lg bg-background p-3 text-xs text-foreground border">
-                        <p className="font-semibold mb-1">Suggested Summary:</p>
-                        <p className="italic">{section.suggestedSummary}</p>
-                      </div>
-                    )}
+                    {"suggestedSummary" in section &&
+                      section.suggestedSummary && (
+                        <div className="mt-3 rounded-lg bg-background p-3 text-xs text-foreground border">
+                          <p className="font-semibold mb-1">
+                            Suggested Summary:
+                          </p>
+                          <p className="italic">{section.suggestedSummary}</p>
+                        </div>
+                      )}
                   </div>
                 ))}
               </div>
@@ -312,7 +431,11 @@ const ATSAnalyzer = () => {
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
-              <Button onClick={() => setResult(null)} variant="outline" className="gap-2">
+              <Button
+                onClick={() => setResult(null)}
+                variant="outline"
+                className="gap-2"
+              >
                 <ArrowLeft className="h-4 w-4" /> Analyze Another
               </Button>
               <Link to="/builder?type=cv">
